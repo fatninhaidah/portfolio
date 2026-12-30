@@ -1,0 +1,10 @@
+/* Fonts hosted with the site (all under the SIL Open Font License, see fonts/README.md).
+   Pixelify Sans draws 2, 5 and 8 like Z, S and B, so digits come from Jersey 10 instead:
+   'Pixel Digits' only covers 0-9, and everything else falls through to Pixelify Sans. */
+@font-face { font-family: 'Pixel Digits'; src: url('../fonts/jersey-10-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0030-0039; font-weight: 100 900; size-adjust: 120%; font-display: swap; }
+@font-face { font-family: 'Pixelify Sans'; src: url('../fonts/pixelify-sans-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Pixelify Sans'; src: url('../fonts/pixelify-sans-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Pixelify Sans'; src: url('../fonts/pixelify-sans-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('../fonts/lato-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lato'; src: url('../fonts/lato-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
