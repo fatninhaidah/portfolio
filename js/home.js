@@ -387,6 +387,7 @@ const CONTENT = {
     body: 'I built a VR navigation prototype in Unity 6.4 for the Meta Quest 3S and ran a 20-person user study. Teleportation caused significantly less simulator sickness, felt more comfortable and was over twice as fast to complete.',
     tags: ['Unity XR', 'C#', 'Meta Quest 3S', 'SPSS', 'User research'],
     link: { href: 'project.html#fyp', text: 'Open case study →' },
+    action: { text: 'Play it: Teleport vs Jalan ▶', run: () => GAMES.fyp() },
   },
   yooyoo: {
     kicker: 'Object-Oriented Programming · 2024', title: 'YooYoo Drinks Ordering',
@@ -486,6 +487,7 @@ function render() {
   document.body.classList.toggle('is-inside', state.inside);
   renderBackground();
   refreshSprites();
+  if (typeof renderFinds === 'function') renderFinds();
   $('#btn-lights').setAttribute('aria-pressed', String(state.night));
   $('#btn-sound').setAttribute('aria-pressed', String(state.sound));
 }
@@ -533,6 +535,10 @@ function openCard(id) {
   if (d.link.newTab) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
   $('#card-extra').innerHTML = (d.extra || []).map((e) =>
     `<a href="${e.href}"${e.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${e.text}</a>`).join('');
+  const act = $('#card-action');
+  act.hidden = !d.action;
+  if (d.action) { act.textContent = d.action.text; act.onclick = d.action.run; }
+  a.onclick = d.link.close ? (ev) => { ev.preventDefault(); closeCard(); } : null;
   card.hidden = false;
   requestAnimationFrame(() => card.classList.add('open'));
   $('#card-close').focus({ preventScroll: true });
@@ -601,7 +607,10 @@ $('#btn-labels').addEventListener('click', toggleLabels);
 $('#card-close').addEventListener('click', closeCard);
 $('#card-scrim').addEventListener('click', closeCard);
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { if (!card.hidden) closeCard(); else if (state.inside) leave(); }
+  if (e.key === 'Escape') {
+    if (!document.getElementById('game').hidden) return;   // the game handles its own Escape
+    if (!card.hidden) closeCard(); else if (state.inside) leave();
+  }
 });
 // clicking the door on the cover also enters
 $('#door-hotspot').addEventListener('click', enter);
