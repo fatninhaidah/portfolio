@@ -158,9 +158,9 @@ function drawInside(ctx, night) {
 const SPRITES = {
   frame(ctx) { // portrait → About
     R(ctx, 0, 0, 22, 26, C.goldDark); R(ctx, 1, 1, 20, 24, C.gold); R(ctx, 3, 3, 16, 20, '#bfe3d8');
-    R(ctx, 6, 9, 10, 14, C.navy); R(ctx, 7, 7, 8, 5, C.navy);           // tudung
+    R(ctx, 6, 9, 10, 14, '#e896c4'); R(ctx, 7, 7, 8, 5, '#e896c4');     // pink tudung
     R(ctx, 8, 10, 6, 6, C.skin); P(ctx, 9, 12, C.ink); P(ctx, 12, 12, C.ink); P(ctx, 10, 14, '#c0706a'); P(ctx, 11, 14, '#c0706a');
-    R(ctx, 5, 19, 12, 4, C.teal);                                         // baju
+    R(ctx, 5, 19, 12, 4, '#202654'); P(ctx, 7, 20, '#e04084'); P(ctx, 14, 21, '#e8be5a'); R(ctx, 9, 18, 4, 5, '#e896c4');   // navy baju kurung + tudung drape
     P(ctx, 2, 2, '#fff3c4'); P(ctx, 19, 23, C.goldDark);
   },
   clock(ctx) { // punch clock → ALMS
@@ -279,6 +279,7 @@ const OBJECTS = [
   { id: 'contact', sprite: 'envelope', x: 273, y: 86, w: 18, h: 12, label: 'Contact' },
   { id: 'congkak', sprite: 'congkak', x: 138, y: 147, w: 44, h: 10, label: 'Congkak' },
   { id: 'basket', sprite: 'basket', x: 244, y: 145, w: 18, h: 14, label: 'Kutip rambutan', scene: 'outside' },
+  { id: 'me', img: 'images/pixelme.png', x: 126, y: 104, w: 16, h: 40, label: "That's me!", scene: 'outside' },
 ];
 
 /* What each object opens. Keep this in sync with your CV. */
@@ -474,7 +475,7 @@ function activate(id) {
   const o = OBJECTS.find((x) => x.id === id);
   if (o && o.control === 'lights') return toggleLights();
   if (o && o.control === 'sound') return toggleSound();
-  openCard(id);
+  openCard(id === 'me' ? 'about' : id);
 }
 function openCard(id) {
   const d = CONTENT[id];
