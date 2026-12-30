@@ -279,7 +279,6 @@ const OBJECTS = [
   { id: 'contact', sprite: 'envelope', x: 273, y: 86, w: 18, h: 12, label: 'Contact' },
   { id: 'congkak', sprite: 'congkak', x: 138, y: 147, w: 44, h: 10, label: 'Congkak' },
   { id: 'basket', sprite: 'basket', x: 244, y: 145, w: 18, h: 14, label: 'Kutip rambutan', scene: 'outside' },
-  { id: 'me', img: 'images/pixelme.png', x: 126, y: 104, w: 16, h: 40, label: "That's me!", scene: 'outside' },
 ];
 
 /* What each object opens. Keep this in sync with your CV. */
@@ -475,7 +474,7 @@ function activate(id) {
   const o = OBJECTS.find((x) => x.id === id);
   if (o && o.control === 'lights') return toggleLights();
   if (o && o.control === 'sound') return toggleSound();
-  openCard(id === 'me' ? 'about' : id);
+  openCard(id);
 }
 function openCard(id) {
   const d = CONTENT[id];
