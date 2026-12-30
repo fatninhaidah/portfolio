@@ -6,7 +6,8 @@
 <title>Projects — Nurul Fatnin Haidah</title>
 <link rel="icon" href="images/favicon.png">
 <meta name="description" content="Projects by Nurul Fatnin Haidah: VR research, C++ and Java systems, PHP web apps, games, film and motion graphics.">
-<link rel="stylesheet" href="css/sage.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
@@ -17,33 +18,35 @@
     <a href="project.html" aria-current="page">Projects</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
-    <a class="play" href="play.html">Play ▶</a>
-    <a class="btn-resume" href="pdf/NurulFatninHaidah_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    <a class="btn-resume" href="pdf/NurulFatninHaidah_Resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
 <section class="wrap hero proj-hero">
   <p class="kicker">Projects</p>
-  <h1>Things I've <span class="accent">built.</span></h1>
-  <p class="lede">Software, VR research, games and creative work. My strongest projects are written up in full; the rest open with a click.</p>
+  <h1 class="chunky">Things I've built</h1>
+  <p class="lede">Four corners of a kampung inspired by traditional Malay villages, one for each kind of work. My strongest projects are written up in full; the rest open with a click.</p>
 </section>
 
 <nav class="jump" aria-label="Jump to">
   <div class="wrap jump-row">
-    <span>Jump to</span>
-    <a href="#bengkel">Software &amp; web</a>
-    <a href="#makmal">VR &amp; research</a>
-    <a href="#padang">Games</a>
-    <a href="#panggung">Creative</a>
-    <a href="contact.html">Contact</a>
+    <span>Pergi ke</span>
+    <a href="#bengkel" class="j-bengkel">Bengkel</a>
+    <a href="#makmal" class="j-makmal">Makmal VR</a>
+    <a href="#padang" class="j-padang">Padang</a>
+    <a href="#panggung" class="j-panggung">Panggung</a>
+    <a href="contact.html" class="j-contact">Hubungi</a>
   </div>
 </nav>
 
 <main id="work">
 
   <section class="place" id="bengkel" aria-labelledby="bengkel-title">
-    <div class="wrap">
-      <div class="place-title"><h2 id="bengkel-title">Software &amp; web</h2><p>Desktop systems, web apps and security, built for real use.</p></div>
+    <div class="place-banner">
+      <canvas class="banner" data-scene="bengkel" width="320" height="96" aria-hidden="true"></canvas>
+      <div class="wrap place-title"><h2 class="chunky" id="bengkel-title">Bengkel</h2><p>The workshop: software, web apps and security, built for real use.</p></div>
+    </div>
+    <div class="wood"><div class="wrap">
 
     <article class="case" id="case-attendance">
       <figure class="case-shot"><img src="images/welcome_page.png" alt="ALMS welcome screen" loading="lazy"><figcaption>The console welcome screen of the C++ desktop system.</figcaption></figure>
@@ -51,12 +54,12 @@
         <h3>ALMS — Attendance &amp; Leave Management System</h3>
         <p class="case-sub">Desktop system · Workshop I · 2024</p>
         <p>A full attendance and leave system with three roles: admins manage staff, departments and holidays, managers approve leave, and employees clock in and apply for leave.</p>
-        <h4>How I made it</h4>
+        <h4>Macam mana saya buat · How I made it</h4>
         <ul class="checks"><li><b>Role-based access, three levels.</b> Admin, Manager and Employee each see only their own data and actions.</li><li><b>A real approval workflow.</b> Leave goes from employee to manager, with leave balances, overtime and reward leave tracked in MySQL.</li><li><b>Full SDLC, on my own.</b> Requirements, ER diagram, C++ build, MySQL integration, unit and integration tests, and documentation.</li></ul>
         <dl class="meta"><dt>Role</dt><dd>Solo: design, build, testing</dd><dt>Made with</dt><dd>C++, MySQL, XAMPP</dd><dt>Status</dt><dd>Completed 2024</dd></dl>
         <button class="btn" type="button" onclick="selectProject('attendance')">Screenshots &amp; full details →</button>
       </div>
-      <div class="say"><img class="avatar" src="images/ai/avatar.webp" alt="" width="58" height="58"><p><b>Fatnin</b>I built every part of this one myself, from the ER diagram to the last test.</p></div>
+      <div class="say"><img class="avatar" src="images/avatar.png" alt="" width="64" height="64"><p><b>Fatnin</b>I built every part of this one myself, from the ER diagram to the last test.</p></div>
     </article>
 
     <article class="case" id="case-almssecure">
@@ -65,12 +68,12 @@
         <h3>ALMS Secure Web</h3>
         <p class="case-sub">Web app · IT Security (BITS3423) · Group 12 · 2026</p>
         <p>The same attendance and leave system, rebuilt as a PHP web app and hardened against the OWASP Top 10, running on two isolated Ubuntu servers.</p>
-        <h4>How I made it</h4>
+        <h4>Macam mana saya buat · How I made it</h4>
         <ul class="checks"><li><b>Moved the system to the web.</b> Migrated the C++/MySQL schema and built the Register, Login, Dashboard, Attendance and Leave modules in PHP.</li><li><b>Locked down access (OWASP A01).</b> Session checks on every page so each role reaches only what it should.</li><li><b>Stopped injection (OWASP A03).</b> Prepared queries throughout, with the database server reachable only from the web server.</li></ul>
         <dl class="meta"><dt>Role</dt><dd>Project leader and backend developer</dd><dt>Team</dt><dd>Group of 3</dd><dt>Made with</dt><dd>PHP 8.2, MySQL 8.0, Apache, Ubuntu Server</dd><dt>Status</dt><dd>Completed 2026</dd></dl>
         <button class="btn" type="button" onclick="selectProject('almssecure')">Screenshots &amp; full details →</button>
       </div>
-      <div class="say"><img class="avatar" src="images/ai/avatar.webp" alt="" width="58" height="58"><p><b>Fatnin</b>Same system, rebuilt for the web. This time my job was keeping attackers out of it.</p></div>
+      <div class="say"><img class="avatar" src="images/avatar.png" alt="" width="64" height="64"><p><b>Fatnin</b>Same system, rebuilt for the web. This time my job was keeping attackers out of it.</p></div>
     </article>
 
     <article class="case" id="case-yooyoo">
@@ -79,12 +82,12 @@
         <h3>YooYoo — Drinks Ordering System</h3>
         <p class="case-sub">Desktop app · Object-Oriented Programming · 2024</p>
         <p>A bubble tea shop in a desktop app: customers browse Milk Tea, Fruit Tea and Smoothies, customise and pay, and staff manage the menu.</p>
-        <h4>How I made it</h4>
+        <h4>Macam mana saya buat · How I made it</h4>
         <ul class="checks"><li><b>OOP all the way down.</b> Inheritance across the drink class hierarchy, polymorphism, interfaces and Java Collections.</li><li><b>Two sides of the counter.</b> A customer module (order, customise, pay, member discounts) and a staff module for menu CRUD.</li><li><b>Safe database access.</b> JDBC with PreparedStatement to prevent SQL injection.</li></ul>
         <dl class="meta"><dt>Course</dt><dd>Object-Oriented Programming</dd><dt>Made with</dt><dd>Java, Swing, JDBC, MySQL, Eclipse</dd><dt>Status</dt><dd>Completed 2024</dd></dl>
         <button class="btn" type="button" onclick="selectProject('yooyoo')">Screenshots &amp; full details →</button>
       </div>
-      <div class="say"><img class="avatar" src="images/ai/avatar.webp" alt="" width="58" height="58"><p><b>Fatnin</b>Every drink is its own class. There's a bubble tea game in the house too.</p></div>
+      <div class="say"><img class="avatar" src="images/avatar.png" alt="" width="64" height="64"><p><b>Fatnin</b>Every drink is its own class. There's a bubble tea game in the house too.</p></div>
     </article>
 
     <article class="case" id="case-web">
@@ -93,19 +96,22 @@
         <h3>Yeppeo — QR Ordering Website</h3>
         <p class="case-sub">Web app · Web Application Development · 2024</p>
         <p>Scan the QR code on the table, browse the menu and order from your phone. A mobile-first ordering site for a Korean restaurant concept.</p>
-        <h4>How I made it</h4>
+        <h4>Macam mana saya buat · How I made it</h4>
         <ul class="checks"><li><b>Mobile first.</b> Designed for a phone at the table, then scaled up.</li><li><b>Orders through PHP and MySQL.</b> Order processing and menu data with full CRUD.</li><li><b>Safer input.</b> Input sanitisation and session management on the back end.</li></ul>
         <dl class="meta"><dt>Course</dt><dd>Web Application Development</dd><dt>Made with</dt><dd>HTML, CSS, JavaScript, PHP, MySQL</dd><dt>Status</dt><dd>Completed 2024</dd></dl>
         <button class="btn" type="button" onclick="selectProject('web')">Screenshots &amp; full details →</button>
       </div>
-      <div class="say"><img class="avatar" src="images/ai/avatar.webp" alt="" width="58" height="58"><p><b>Fatnin</b>Scan the table, order from your phone, no waiter needed.</p></div>
+      <div class="say"><img class="avatar" src="images/avatar.png" alt="" width="64" height="64"><p><b>Fatnin</b>Scan the table, order from your phone, no waiter needed.</p></div>
     </article>
-    </div>
+    </div></div>
   </section>
 
   <section class="place" id="makmal" aria-labelledby="makmal-title">
-    <div class="wrap">
-      <div class="place-title"><h2 id="makmal-title">VR &amp; research</h2><p>My Final Year Project, virtual worlds and 3D.</p></div>
+    <div class="place-banner">
+      <canvas class="banner" data-scene="makmal" width="320" height="96" aria-hidden="true"></canvas>
+      <div class="wrap place-title"><h2 class="chunky" id="makmal-title">Makmal VR</h2><p>The VR lab: research, virtual worlds and 3D.</p></div>
+    </div>
+    <div class="wood"><div class="wrap">
 
     <article class="case" id="case-fyp">
       <figure class="case-shot"><img src="images/fypbrand.png" alt="Final Year Project title card" loading="lazy"><figcaption>My Final Year Project, built for the Meta Quest 3S.</figcaption></figure>
@@ -113,12 +119,12 @@
         <h3>Teleportation vs Smooth Locomotion in Standalone VR</h3>
         <p class="case-sub">Final Year Project · Research · 2026</p>
         <p>Effect of Teleportation and Smooth Locomotion on Simulator Sickness, User Comfort, and Task Completion Time in Standalone Virtual Reality.</p>
-        <h4>How I made it</h4>
+        <h4>Macam mana saya buat · How I made it</h4>
         <ul class="checks"><li><b>Built the test world.</b> A VR indoor-navigation prototype in Unity 6.4 with the XR Interaction Toolkit, an in-app SSQ questionnaire and automatic task-time logging.</li><li><b>Ran a proper study.</b> 20 participants, within-subjects and counterbalanced, analysed in IBM SPSS.</li><li><b>Found a clear answer.</b> Teleportation caused significantly less sickness, felt more comfortable and was over twice as fast (p &lt; .001).</li></ul>
         <dl class="meta"><dt>Role</dt><dd>Solo researcher and developer</dd><dt>Made with</dt><dd>Unity 6.4, XR Interaction Toolkit, C#, Meta Quest 3S, SPSS</dd><dt>Status</dt><dd>Completed 2026</dd></dl>
         <button class="btn" type="button" onclick="selectProject('fyp')">Screenshots &amp; full details →</button>
       </div>
-      <div class="say"><img class="avatar" src="images/ai/avatar.webp" alt="" width="58" height="58"><p><b>Fatnin</b>I tested 20 people in VR to answer one question: teleport or walk? Try it yourself in the house.</p></div>
+      <div class="say"><img class="avatar" src="images/avatar.png" alt="" width="64" height="64"><p><b>Fatnin</b>I tested 20 people in VR to answer one question: teleport or walk? Try it yourself in the house.</p></div>
     </article>
 
       <h3 class="more">More from the lab</h3>
@@ -163,12 +169,15 @@
       </div>
     </div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <section class="place" id="padang" aria-labelledby="padang-title">
-    <div class="wrap">
-      <div class="place-title"><h2 id="padang-title">Games</h2><p>Games I designed, and games you can play.</p></div>
+    <div class="place-banner">
+      <canvas class="banner" data-scene="padang" width="320" height="96" aria-hidden="true"></canvas>
+      <div class="wrap place-title"><h2 class="chunky" id="padang-title">Padang</h2><p>The field: games I designed, and games you can play.</p></div>
+    </div>
+    <div class="wood"><div class="wrap">
       <div class="projects-grid">
 
     <!-- SUSTAINOPOLY GAME -->
@@ -197,13 +206,16 @@
       </div>
     </div>
       </div>
-      <p class="play-note">Want to play? Congkak, Kutip Rambutan, Buat Bubble Tea and Teleport vs Jalan are all <a href="play.html">in the house</a>.</p>
-    </div>
+      <p class="play-note">Want to play? Congkak, Kutip Rambutan, Buat Bubble Tea and Teleport vs Jalan are all <a href="index.html">in the house</a>.</p>
+    </div></div>
   </section>
 
   <section class="place" id="panggung" aria-labelledby="panggung-title">
-    <div class="wrap">
-      <div class="place-title"><h2 id="panggung-title">Creative</h2><p>Film, motion graphics, 3D animation and art.</p></div>
+    <div class="place-banner">
+      <canvas class="banner" data-scene="panggung" width="320" height="96" aria-hidden="true"></canvas>
+      <div class="wrap place-title"><h2 class="chunky" id="panggung-title">Panggung</h2><p>The stage: film, motion graphics, 3D animation and art.</p></div>
+    </div>
+    <div class="wood"><div class="wrap">
       <div class="projects-grid">
 
     <!-- PARALLEL FILM + MERCH -->
@@ -273,7 +285,7 @@
       </div>
     </div>
       </div>
-    </div>
+    </div></div>
   </section>
 </main>
 
@@ -799,13 +811,15 @@
 </div>
 
 <footer class="foot">
-  <a href="play.html">Play in the house</a>
+  <a href="index.html">Back to the house</a>
   <a href="about.html">About</a>
   <a href="contact.html">Contact</a>
   <a href="pdf/NurulFatninHaidah_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-  <p>Portrait illustrations made with ChatGPT. © 2026 Nurul Fatnin Haidah · Kuala Lumpur</p>
+  <p>Pixel portrait in the speech bubbles made with ChatGPT. © 2026 Nurul Fatnin Haidah · Kuala Lumpur</p>
 </footer>
 
+<script src="js/pixel.js"></script>
+<script src="js/banners.js"></script>
 <script>
 function openModal(id) {
   document.getElementById('modal-' + id).classList.add('open');
