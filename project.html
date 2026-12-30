@@ -173,12 +173,13 @@
 <body>
 
 <nav>
-  <div class="nav-logo">Nurul Fatnin Haidah</div>
+  <a class="nav-logo" href="index.html" style="text-decoration:none">Nurul Fatnin Haidah</a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="project.html" class="active">Projects</a></li>
     <li><a href="contact.html">Contact</a></li>
+    <li><a href="pdf/NurulFatninHaidah_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
     <span></span><span></span><span></span>
@@ -215,9 +216,9 @@
       <img src="images/fypbrand.png" alt="VR Locomotion" style="width:100%;height:100%;object-fit:cover;object-position:top;opacity:.85" onerror="this.style.display='none'">
       <div class="project-thumb t-vr"><span class="thumb-emoji">🥽</span></div>
       <div class="project-body">
-        <div class="project-type">Final Year Project I · VR / UX Research</div>
-        <div class="project-name">VR Locomotion & Motion Sickness Study <span class="status-badge">In Progress</span></div>
-        <div class="project-desc">Unity XR research project studying how different locomotion methods affect cybersickness, using the Simulator Sickness Questionnaire (SSQ) methodology.</div>
+        <div class="project-type">Final Year Project · VR / UX Research · Completed 2026</div>
+        <div class="project-name">Teleportation vs Smooth Locomotion in Standalone VR</div>
+        <div class="project-desc">A 20-participant Unity XR study on the Meta Quest 3S comparing teleportation and smooth locomotion on simulator sickness (SSQ), user comfort and task completion time.</div>
         <div class="proj-tags">
           <span class="proj-tag">Unity XR</span><span class="proj-tag">C#</span><span class="proj-tag">UX Research</span>
         </div>
@@ -511,13 +512,14 @@
   <div class="modal">
     <button class="modal-close" onclick="closeModal('fyp')">✕</button>
     <div class="modal-body">
-      <div class="modal-tag">Final Year Project I · In Progress · Unity XR</div>
-      <div class="modal-title">VR Locomotion & <span>Motion Sickness Study</span></div>
-      <p class="modal-desc">My Final Year Project investigates how different VR locomotion methods (e.g. teleportation vs. smooth movement) affect cybersickness and user comfort. Built in Unity with Unity XR and C#, the study applies the Simulator Sickness Questionnaire (SSQ) methodology to measure participant discomfort across conditions. FYP II continues this work in the Special Semester.</p>
-      <iframe class="modal-demo-video" src="hhttps://drive.google.com/file/d/1TKhXgrH9tp8unSjRD6DHnyAm7OTsHzgi/preview" style="aspect-ratio:16/9;border:none" allow="autoplay" allowfullscreen></iframe>
+      <div class="modal-tag">Final Year Project · Completed 2026 · Unity 6.4 · Meta Quest 3S</div>
+      <div class="modal-title">Teleportation vs <span>Smooth Locomotion</span></div>
+      <p class="modal-desc"><strong>Effect of Teleportation and Smooth Locomotion on Simulator Sickness, User Comfort, and Task Completion Time in Standalone Virtual Reality.</strong> I built a VR indoor-navigation prototype in Unity 6.4 LTS with the XR Interaction Toolkit (v3.x) and C#, with both locomotion techniques, an in-app SSQ questionnaire and automatic task-time logging, and deployed it on the Meta Quest 3S. An HCI/VR expert validated it before testing.</p>
+      <p class="modal-desc">In a within-subjects, counterbalanced study with 20 participants, I measured simulator sickness (SSQ), user comfort (7-point Likert scale) and task completion time, and analysed the results in IBM SPSS (Shapiro-Wilk, paired-samples t-tests, Wilcoxon signed-rank). Teleportation caused significantly less cybersickness, was rated more comfortable, and was over twice as fast, all with large effect sizes (p &lt; .001). While screening the data I caught a scoring-formula bug that inflated SSQ Total Severity about nine-fold, by recomputing scores from the raw responses before analysis.</p>
+      <iframe class="modal-demo-video" src="https://drive.google.com/file/d/1TKhXgrH9tp8unSjRD6DHnyAm7OTsHzgi/preview" style="aspect-ratio:16/9;border:none" allow="autoplay" allowfullscreen></iframe>
       <div class="modal-tags">
         <span class="modal-tag-item">Unity XR</span><span class="modal-tag-item">C#</span>
-        <span class="modal-tag-item">SSQ Methodology</span><span class="modal-tag-item">UX Research</span>
+        <span class="modal-tag-item">Meta Quest 3S</span><span class="modal-tag-item">SSQ</span><span class="modal-tag-item">IBM SPSS</span><span class="modal-tag-item">User Research</span>
       </div>
       <div class="modal-links">
         <a href="https://github.com/enchantedlucid" target="_blank" class="modal-link modal-link-outline">GitHub Repo</a>
@@ -953,7 +955,7 @@ function closeModal(id) {
 
 // FEATURED SLOT
 const projectMeta = {
-  fyp: { tag: "Final Year Project I · In Progress · Unity XR", title: "VR Locomotion & <span>Motion Sickness Study</span>", desc: "Unity XR research project studying how different locomotion methods affect cybersickness, using the Simulator Sickness Questionnaire (SSQ) methodology.", tags: ["Unity XR","C#","UX Research"], thumbClass: "t-vr", emoji: "🥽" },
+  fyp: { tag: "Final Year Project · Completed 2026 · Unity XR", title: "Teleportation vs <span>Smooth Locomotion</span>", desc: "A 20-participant study on the Meta Quest 3S: teleportation caused significantly less simulator sickness, felt more comfortable and was over twice as fast as smooth locomotion.", tags: ["Unity XR","C#","Meta Quest 3S","SPSS"], thumbClass: "t-vr", emoji: "🥽" },
   almssecure: { tag: "IT Security (BITS3423) · Group 12 · Project Leader & Backend Dev", title: "ALMS Secure Web — <span>Attendance & Leave System</span>", desc: "Security-hardened web rebuild of ALMS for the IT Security group project — Fatnin led backend development (Register, Login, Dashboard, Attendance, Leave modules) and OWASP A01/A03 controls, deployed across two isolated Ubuntu VMs with HTTPS and UFW-restricted MySQL.", tags: ["PHP 8.2","MySQL 8.0","OWASP Top 10","Project Leader"], thumbClass: "t-dev", emoji: "🔐", img: "images/ALMS_mainmenu.png", phases: [ {label:"My Role — Application Layer", items:["Register, Login, Dashboard","Attendance & Leave modules"]}, {label:"Security Controls (OWASP)", items:["bcrypt hashing (A02)","HttpOnly/Secure/SameSite cookies (A07)"]}, {label:"Infrastructure (Team)", items:["Two-VM: web server + isolated DB","UFW — DB port restricted to web server"]} ] },
   film: { tag: "Short Film & Merchandise · Workshop II · Director & Video Editor", title: "<span>Parallel</span> — Short Film & Merchandise", desc: "Sci-fi short film produced by Studio Reflect — directed and edited by Fatnin, plus the full merchandise and brand identity line built around the film.", tags: ["Premiere Pro","After Effects","Director","Branding"], thumbClass: "t-film", emoji: "🎬", img: "images/parallelposter.jpg", phases: [ {label:"Pre-Production", items:["Scriptwriting","Storyboarding"]}, {label:"Production", items:["On-set direction","Cinematography"]}, {label:"Post-Production", items:["Editing & VFX","Merch & brand design"]} ] },
   vr: { tag: "Virtual Reality Technology (BITM3223) · Unity 6", title: "Sci-Fi VR Game & <span>Build Tomorrow</span>", desc: "Two solo Unity XR assignments plus the group final project — Build Tomorrow: Smart Eco-Home VR Experience — a third-person VR environment where the player repairs renewable energy infrastructure across two portal-linked scenes, tied to SDG 7, 11 & 12.", tags: ["Unity 6","Unity XR","C#","Group Project"], thumbClass: "t-vr", emoji: "🎮", phases: [ {label:"Assignment 1 — Game", items:["Core VR interaction basics"]}, {label:"Assignment 2 — Portal System", items:["Scene transition system"]}, {label:"Final Project — Build Tomorrow", items:["Smart Eco-Home VR Experience"]} ] },
