@@ -1015,6 +1015,12 @@ function selectProject(id) {
 // Seed the featured slot on load without opening a modal
 renderFeatured('fyp');
 
+// Open a project straight away when linked as project.html#id (used by the house on the home page)
+(function () {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id && projectMeta[id] && document.getElementById('modal-' + id)) selectProject(id);
+})();
+
 // Close on overlay click
 document.querySelectorAll('.modal-overlay').forEach(overlay => {
   overlay.addEventListener('click', function(e) {
