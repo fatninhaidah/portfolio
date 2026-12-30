@@ -213,7 +213,7 @@ function toGame(e) {
   return [(e.clientX - r.left) / r.width * GW, (e.clientY - r.top) / r.height * GH];
 }
 function onPointerDown(e) {
-  if (game.phase !== 'play') return;
+  if (shell.current !== 'fyp' || game.phase !== 'play') return;
   e.preventDefault();
   game.cv.setPointerCapture?.(e.pointerId);
   if (game.mode === 'walk') game.pointer = toGame(e);
@@ -232,7 +232,7 @@ function onPointerUp(e) {
 function onKey(e) {
   if (!game.el || game.el.hidden) return;
   if (e.key === 'Escape') { closeGame(); return; }
-  if (game.phase !== 'play') return;
+  if (shell.current !== 'fyp' || game.phase !== 'play') return;
   const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if (game.mode === 'walk' && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 'd', 'w', 's'].includes(key)) {
     e.preventDefault();
@@ -319,16 +319,33 @@ document.addEventListener('click', (e) => {
 });
 
 let gameLastFocus = null;
-GAMES.fyp = function openGame() {
+/* Shared game window: every game opens in the same pixel-framed dialog.
+   opts.canvas: show the canvas (true) or the HTML area #g-dom (false). */
+const shell = { current: null, onClose: null };
+function openShell(name, opts = {}) {
   closeCard();
   game.el = document.getElementById('game');
-  game.cv = document.getElementById('g-canvas');
-  game.ctx = game.cv.getContext('2d');
-  gameLastFocus = document.activeElement;
+  if (game.el.hidden) gameLastFocus = document.activeElement;
+  if (shell.onClose) { const f = shell.onClose; shell.onClose = null; f(); }
+  cancelAnimationFrame(game.raf);
+  game.phase = name === 'fyp' ? 'intro' : 'other';
+  shell.current = name;
+  shell.onClose = opts.onClose || null;
+  document.getElementById('g-canvas').hidden = opts.canvas === false;
+  document.getElementById('g-dom').hidden = opts.canvas !== false;
+  document.getElementById('g-dom').innerHTML = '';
+  document.getElementById('g-panel').hidden = true;
+  document.getElementById('g-round').textContent = opts.title || '';
+  document.getElementById('g-timer').textContent = '';
+  document.getElementById('g-help').textContent = opts.help || '';
   game.el.hidden = false;
   requestAnimationFrame(() => game.el.classList.add('open'));
+}
+GAMES.fyp = function openGame() {
+  openShell('fyp');
+  game.cv = document.getElementById('g-canvas');
+  game.ctx = game.cv.getContext('2d');
   introPanel();
-  cancelAnimationFrame(game.raf);
   game.last = 0;
   game.raf = requestAnimationFrame(gameFrame);
 };
@@ -336,6 +353,8 @@ function closeGame() {
   if (!game.el || game.el.hidden) return;
   cancelAnimationFrame(game.raf);
   game.phase = 'closed';
+  if (shell.onClose) { const f = shell.onClose; shell.onClose = null; f(); }
+  shell.current = null;
   game.el.classList.remove('open');
   setTimeout(() => { game.el.hidden = true; }, 180);
   if (gameLastFocus) gameLastFocus.focus({ preventScroll: true });

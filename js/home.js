@@ -317,6 +317,18 @@ const SPRITES = {
     R(ctx, 29, 17, 4, 1, C.black); R(ctx, 29, 19, 4, 1, C.black);
     R(ctx, 12, 0, 1, 1, C.black);
   },
+  congkak(ctx) { // Congkak game
+    R(ctx, 0, 2, 44, 8, C.woodDeep); R(ctx, 1, 1, 42, 8, '#a8743e'); R(ctx, 2, 1, 40, 1, '#c89458');
+    R(ctx, 1, 3, 5, 5, '#5a3420'); R(ctx, 38, 3, 5, 5, '#5a3420');          // stores
+    for (let i = 0; i < 7; i++) { R(ctx, 8 + i * 4, 2, 3, 3, '#5a3420'); R(ctx, 8 + i * 4, 6, 3, 3, '#5a3420'); P(ctx, 9 + i * 4, 3, C.cream); P(ctx, 9 + i * 4, 7, C.cream); }
+    P(ctx, 2, 4, C.cream); P(ctx, 4, 6, C.cream); P(ctx, 40, 5, C.cream);
+  },
+  basket(ctx) { // Kutip Rambutan game (outside)
+    R(ctx, 1, 4, 16, 8, '#b07a3a'); R(ctx, 2, 12, 14, 2, '#8a5a2a');
+    for (let x = 2; x < 17; x += 3) R(ctx, x, 5, 1, 7, '#8a5a2a');
+    R(ctx, 1, 4, 16, 1, '#d9a85a');
+    for (const [x, y] of [[4, 2], [8, 1], [12, 2], [6, 3], [10, 3]]) { R(ctx, x, y, 2, 2, '#c8263a'); P(ctx, x + 2, y, '#e8b13a'); }
+  },
   radio(ctx, night, sound) { // control: sound
     R(ctx, 0, 3, 22, 13, '#8a3a2a'); R(ctx, 1, 4, 20, 11, '#b0503a');
     R(ctx, 3, 6, 9, 7, '#3a2418'); for (let y = 6; y < 13; y += 2) R(ctx, 3, y, 9, 1, '#5a3a28');
@@ -342,6 +354,8 @@ const OBJECTS = [
   { id: 'resume', sprite: 'clipboard', x: 222, y: 34, w: 22, h: 28, label: 'Résumé' },
   { id: 'radio', sprite: 'radio', x: 233, y: 104, w: 22, h: 16, label: 'Radio (sound)', control: 'sound' },
   { id: 'contact', sprite: 'envelope', x: 273, y: 86, w: 18, h: 12, label: 'Contact' },
+  { id: 'congkak', sprite: 'congkak', x: 138, y: 147, w: 44, h: 10, label: 'Congkak' },
+  { id: 'basket', sprite: 'basket', x: 244, y: 145, w: 18, h: 14, label: 'Kutip rambutan', scene: 'outside' },
 ];
 
 /* What each object opens. Keep this in sync with your CV. */
@@ -389,11 +403,26 @@ const CONTENT = {
     link: { href: 'project.html#fyp', text: 'Open case study →' },
     action: { text: 'Play it: Teleport vs Jalan ▶', run: () => GAMES.fyp() },
   },
+  congkak: {
+    kicker: 'Mini-game · vs the computer', title: 'Main congkak',
+    body: 'The kampung sowing game, played against a computer opponent that looks one move ahead. The rules and the AI are plain JavaScript I wrote for this page.',
+    tags: ['Game logic', 'Simple AI', 'JavaScript'],
+    link: { href: 'project.html#boardgame', text: 'My board game design →' },
+    action: { text: 'Main congkak ▶', run: () => GAMES.congkak() },
+  },
+  basket: {
+    kicker: 'Mini-game · 30 seconds', title: 'Kutip rambutan',
+    body: 'Musim rambutan! Catch as many as you can and dodge the falling durians. Your best score is saved in this browser.',
+    tags: ['Canvas', 'Game loop'],
+    link: { href: 'project.html', text: 'See my other games →' },
+    action: { text: 'Mula ▶', run: () => GAMES.rambutan() },
+  },
   yooyoo: {
     kicker: 'Object-Oriented Programming · 2024', title: 'YooYoo Drinks Ordering',
     body: 'A Java Swing desktop app with a customer side (browse, customise, order, pay, member discounts) and a staff side for managing the menu, backed by MySQL through JDBC.',
     tags: ['Java', 'Swing', 'JDBC', 'MySQL'],
     link: { href: 'project.html#yooyoo', text: 'Open case study →' },
+    action: { text: 'Play it: Buat bubble tea ▶', run: () => GAMES.bubbletea() },
   },
   yeppeo: {
     kicker: 'Web Application Development · 2024', title: 'Yeppeo QR Ordering',
@@ -487,6 +516,8 @@ function render() {
   document.body.classList.toggle('is-inside', state.inside);
   renderBackground();
   refreshSprites();
+  const scene = state.inside ? 'inside' : 'outside';
+  objLayer.querySelectorAll('.obj').forEach((b) => { b.hidden = (OBJECTS.find((x) => x.id === b.dataset.id).scene || 'inside') !== scene; });
   if (typeof renderFinds === 'function') renderFinds();
   $('#btn-lights').setAttribute('aria-pressed', String(state.night));
   $('#btn-sound').setAttribute('aria-pressed', String(state.sound));
@@ -590,7 +621,7 @@ function toggleSound() {
 /* ── list view (below the scene) ── */
 function buildList() {
   const list = $('#house-list');
-  const order = ['fyp', 'persiskom', 'alms', 'secure', 'yooyoo', 'yeppeo', 'film', 'gamebox', 'projects', 'about', 'resume', 'contact'];
+  const order = ['fyp', 'persiskom', 'alms', 'secure', 'yooyoo', 'yeppeo', 'film', 'gamebox', 'congkak', 'basket', 'projects', 'about', 'resume', 'contact'];
   list.innerHTML = order.map((id) => {
     const d = CONTENT[id];
     return `<li><button class="list-item" data-id="${id}"><span class="li-kicker">${d.kicker}</span><span class="li-title">${d.title}</span></button></li>`;

@@ -82,8 +82,9 @@ button { font: inherit; color: inherit; }
 body.is-inside .door-hotspot { display: none; }
 
 /* ── objects ── */
-.objects { position: absolute; inset: 0; display: none; }
-body.is-inside .objects { display: block; }
+.objects { position: absolute; inset: 0; pointer-events: none; }
+.obj { pointer-events: auto; }
+.obj[hidden] { display: none; }
 .obj {
   position: absolute; background: none; border: 0; padding: 0; cursor: pointer;
   transition: transform .12s steps(2);
@@ -319,3 +320,50 @@ body.is-inside .ctl-inside { display: inline-block; }
 
 /* bigger tap area for the tiny hidden things */
 .find::after { content: ''; position: absolute; inset: -8px; }
+
+/* ── HTML game area (congkak, bubble tea) ── */
+.g-dom { background: #2e2350; padding: clamp(.7rem, 2vw, 1.2rem); box-shadow: 0 0 0 3px var(--ink); min-height: 220px; }
+.g-dom[hidden], #g-canvas[hidden] { display: none; }
+.g-overlay.static { position: static; background: none; padding: 0; }
+
+/* congkak */
+.ck { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: stretch;
+  background: #8a5a30; padding: .6rem; box-shadow: inset 0 0 0 3px #5a3420, 0 4px 0 #3d2416; border-radius: 40px / 18px; }
+.ck-rows { display: grid; gap: .4rem; min-width: 0; }
+.ck-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
+.ck-pit, .ck-store {
+  background: #4a2c18; color: var(--cream); border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 50%; aspect-ratio: 1; box-shadow: inset 0 3px 0 #2e1a0e; padding: 2px; min-width: 0;
+}
+.ck-store { border-radius: 40%; aspect-ratio: auto; width: clamp(2.6rem, 8vw, 4rem); }
+.ck-store small { font-size: .62rem; color: #e8c89a; }
+.ck-pit b, .ck-store b { font-family: var(--pixel); font-size: clamp(.8rem, 2vw, 1.1rem); line-height: 1; }
+.ck-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; max-width: 80%; margin-bottom: 5px; }
+.ck-dots i { width: 3px; height: 3px; background: #f4efe2; display: block; }
+.ck-pit:not(:disabled) { cursor: pointer; box-shadow: inset 0 3px 0 #2e1a0e, 0 0 0 2px var(--glow); }
+.ck-pit:not(:disabled):hover { background: #5e3a22; }
+.ck-pit:disabled { opacity: 1; }
+.ck-pit.hot, .ck-store.hot { background: #a0703a; }
+.ck-status { font-family: var(--pixel); margin: .8rem 0 .5rem; min-height: 1.5em; }
+
+/* bubble tea */
+.bt { display: grid; grid-template-columns: auto auto 1fr; gap: 1rem; align-items: start; }
+.bt-ticket { background: var(--paper, #f6f2e6); color: var(--ink); padding: .6rem .8rem; box-shadow: 0 0 0 2px var(--ink); min-width: 9rem; }
+.bt-ticket small { font-family: var(--pixel); color: #1d6e5b; }
+.bt-ticket ul { list-style: none; margin-top: .3rem; font-weight: 700; font-size: .92rem; }
+.bt-ticket li::before { content: '• '; color: #c8463a; }
+.bt-cup { width: 84px; height: 132px; image-rendering: pixelated; image-rendering: crisp-edges; }
+.bt-make { display: grid; gap: .5rem; min-width: 0; }
+.bt-group { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.bt-group span { font-family: var(--pixel); width: 4.5rem; color: var(--teal-light); }
+.bt-opt { background: var(--bg-2); border: 0; padding: .35rem .6rem; cursor: pointer; font-size: .88rem; box-shadow: 0 0 0 2px rgba(232,245,208,.35); }
+.bt-opt.on { background: var(--glow); color: var(--ink); box-shadow: 0 0 0 2px var(--glow); }
+.bt-msg { min-height: 1.4em; color: var(--glow); font-size: .9rem; }
+@media (max-width: 760px) {
+  .bt { grid-template-columns: auto 1fr; }
+  .bt-make { grid-column: 1 / -1; }
+  .bt-group span { width: 100%; }
+  .ck { padding: .4rem; gap: .3rem; border-radius: 22px / 12px; }
+  .ck-row { gap: .2rem; }
+  .ck-dots { display: none; }
+}
