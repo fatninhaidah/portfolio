@@ -22,108 +22,113 @@
   </nav>
 </header>
 
-<section class="wrap hero">
+<section class="wrap hero proj-hero">
   <p class="kicker">Projects</p>
-  <h1>Things I've built</h1>
-  <p class="lede">Software systems, VR research, web apps, games and creative media, from solo builds to team projects. Click any project for screenshots, my role and the details.</p>
+  <h1 class="chunky">Things I've built</h1>
+  <p class="lede">Four corners of the kampung, one for each kind of work. My strongest projects are written up in full; the rest open with a click.</p>
 </section>
 
-<main class="wrap" id="work">
-
-  <!-- FEATURED: dynamic, updates on project click -->
-  <div class="featured-card frame" id="featured-card">
-    <img id="featured-img" src="" alt="" class="featured-img" style="display:none" onerror="this.style.display='none';document.getElementById('featured-fallback').style.display='flex'">
-    <div class="featured-img-fallback t-vr" id="featured-fallback">🥽</div>
-    <div class="featured-body">
-      <div class="featured-tag" id="featured-tag">Featured</div>
-      <div class="featured-title" id="featured-title">Select a <span>Project</span></div>
-      <p class="featured-desc" id="featured-desc">Click any project card below to see it featured here with full details.</p>
-      <div class="phases" id="featured-phases" style="display:none"></div>
-      <div class="proj-tags" id="featured-tags-list"></div>
-      <p style="margin-top:1rem"><a href="#" id="featured-cta" onclick="return false;" class="btn btn-outline">Open case study →</a></p>
-    </div>
+<nav class="jump" aria-label="Jump to">
+  <div class="wrap jump-row">
+    <span>Pergi ke</span>
+    <a href="#bengkel" class="j-bengkel">Bengkel</a>
+    <a href="#makmal" class="j-makmal">Makmal VR</a>
+    <a href="#padang" class="j-padang">Padang</a>
+    <a href="#panggung" class="j-panggung">Panggung</a>
+    <a href="contact.html" class="j-contact">Hubungi</a>
   </div>
+</nav>
 
-  <div class="filters" role="group" aria-label="Filter projects">
-    <button type="button" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="software" aria-pressed="false">Software &amp; web</button>
-    <button type="button" data-filter="vr" aria-pressed="false">VR &amp; 3D</button>
-    <button type="button" data-filter="games" aria-pressed="false">Games</button>
-    <button type="button" data-filter="security" aria-pressed="false">Security</button>
-    <button type="button" data-filter="creative" aria-pressed="false">Creative</button>
-  </div>
-  <p class="count" id="count" aria-live="polite"></p>
+<main id="work">
 
-  <div class="projects-grid">
-    <!-- VR LOCOMOTION FYP -->
-    <div class="project-card" data-cat="vr" data-id="fyp" tabindex="0" role="button" onclick="selectProject('fyp')">
-      <img src="images/fypbrand.png" alt="VR Locomotion" style="width:100%;height:100%;object-fit:cover;object-position:top;opacity:.85" onerror="this.style.display='none'">
-      <div class="project-thumb t-vr"><span class="thumb-emoji">🥽</span></div>
-      <div class="project-body">
-        <div class="project-type">Final Year Project · VR / UX Research · Completed 2026</div>
-        <div class="project-name">Teleportation vs Smooth Locomotion in Standalone VR</div>
-        <div class="project-desc">A 20-participant Unity XR study on the Meta Quest 3S comparing teleportation and smooth locomotion on simulator sickness (SSQ), user comfort and task completion time.</div>
-        <div class="proj-tags">
-          <span class="proj-tag">Unity XR</span><span class="proj-tag">C#</span><span class="proj-tag">UX Research</span>
-        </div>
-      </div>
+  <section class="place" id="bengkel" aria-labelledby="bengkel-title">
+    <div class="place-banner">
+      <canvas class="banner" data-scene="bengkel" width="320" height="96" aria-hidden="true"></canvas>
+      <div class="wrap place-title"><h2 class="chunky" id="bengkel-title">Bengkel</h2><p>The workshop: software, web apps and security, built for real use.</p></div>
     </div>
+    <div class="wood"><div class="wrap">
 
-    <!-- ATTENDANCE & LEAVE MANAGEMENT SYSTEM -->
-    <div class="project-card" data-cat="software" data-id="attendance" tabindex="0" role="button" onclick="selectProject('attendance')">
-      <div class="project-thumb t-dev">
-        <img src="images/welcome_page.png" alt="Attendance & Leave Management System" style="width:100%;height:100%;object-fit:cover;opacity:.85" onerror="this.style.display='none'">
+    <article class="case" id="case-attendance">
+      <figure class="case-shot"><img src="images/welcome_page.png" alt="ALMS welcome screen" loading="lazy"><figcaption>The console welcome screen of the C++ desktop system.</figcaption></figure>
+      <div class="case-paper">
+        <h3>ALMS — Attendance &amp; Leave Management System</h3>
+        <p class="case-sub">Desktop system · Workshop I · 2024</p>
+        <p>A full attendance and leave system with three roles: admins manage staff, departments and holidays, managers approve leave, and employees clock in and apply for leave.</p>
+        <h4>Macam mana saya buat · How I made it</h4>
+        <ul class="checks"><li><b>Role-based access, three levels.</b> Admin, Manager and Employee each see only their own data and actions.</li><li><b>A real approval workflow.</b> Leave goes from employee to manager, with leave balances, overtime and reward leave tracked in MySQL.</li><li><b>Full SDLC, on my own.</b> Requirements, ER diagram, C++ build, MySQL integration, unit and integration tests, and documentation.</li></ul>
+        <dl class="meta"><dt>Role</dt><dd>Solo: design, build, testing</dd><dt>Made with</dt><dd>C++, MySQL, XAMPP</dd><dt>Status</dt><dd>Completed 2024</dd></dl>
+        <button class="btn" type="button" onclick="selectProject('attendance')">Screenshots &amp; full details →</button>
       </div>
-      <div class="project-body">
-        <div class="project-type">Solo-Built System · Workshop I · 2024</div>
-        <div class="project-name">Attendance & Leave Management System</div>
-        <div class="project-desc">A full desktop attendance and leave management system, solo-designed and built from the ground up in C++ with MySQL on XAMPP — RBAC across Admin, Manager, and Employee levels, clock-in/out, leave approval workflows, and reporting analytics.</div>
-        <div class="proj-tags">
-          <span class="proj-tag">C++</span><span class="proj-tag">MySQL</span><span class="proj-tag">XAMPP</span><span class="proj-tag">Solo Project</span>
-        </div>
-      </div>
-    </div>
+      <div class="say"><canvas class="avatar" width="24" height="24" aria-hidden="true"></canvas><p><b>Fatnin</b>I built every part of this one myself, from the ER diagram to the last test.</p></div>
+    </article>
 
-    <!-- ALMS SECURE WEB -->
-    <div class="project-card" data-cat="software security" data-id="almssecure" tabindex="0" role="button" onclick="selectProject('almssecure')">
-      <div class="project-thumb"><img src="images/alms_mainmenu.png" alt="ALMS Secure Web main menu" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
-      <div class="project-body">
-        <div class="project-type">Cybersecurity · Information Technology Security (BITS3423) · Group 12</div>
-        <div class="project-name">ALMS Secure Web — Attendance & Leave System</div>
-        <div class="project-desc">Group project (Group 12) rebuilding ALMS as a security-hardened web app in PHP and MySQL. As backend developer, Fatnin built the Register, Login, Dashboard, Attendance, and Leave modules and implemented OWASP A01/A03 controls, deployed across two isolated Ubuntu VMs with HTTPS and UFW-restricted database access.</div>
-        <div class="proj-tags">
-          <span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span><span class="proj-tag">OWASP Top 10</span><span class="proj-tag">Backend</span>
-        </div>
+    <article class="case" id="case-almssecure">
+      <figure class="case-shot"><img src="images/alms_mainmenu.png" alt="ALMS Secure Web login screen" loading="lazy"><figcaption>The hardened web version, served over HTTPS.</figcaption></figure>
+      <div class="case-paper">
+        <h3>ALMS Secure Web</h3>
+        <p class="case-sub">Web app · IT Security (BITS3423) · Group 12 · 2026</p>
+        <p>The same attendance and leave system, rebuilt as a PHP web app and hardened against the OWASP Top 10, running on two isolated Ubuntu servers.</p>
+        <h4>Macam mana saya buat · How I made it</h4>
+        <ul class="checks"><li><b>Moved the system to the web.</b> Migrated the C++/MySQL schema and built the Register, Login, Dashboard, Attendance and Leave modules in PHP.</li><li><b>Locked down access (OWASP A01).</b> Session checks on every page so each role reaches only what it should.</li><li><b>Stopped injection (OWASP A03).</b> Prepared queries throughout, with the database server reachable only from the web server.</li></ul>
+        <dl class="meta"><dt>Role</dt><dd>Project leader and backend developer</dd><dt>Team</dt><dd>Group of 3</dd><dt>Made with</dt><dd>PHP 8.2, MySQL 8.0, Apache, Ubuntu Server</dd><dt>Status</dt><dd>Completed 2026</dd></dl>
+        <button class="btn" type="button" onclick="selectProject('almssecure')">Screenshots &amp; full details →</button>
       </div>
-    </div>
+      <div class="say"><canvas class="avatar" width="24" height="24" aria-hidden="true"></canvas><p><b>Fatnin</b>Same system, rebuilt for the web. This time my job was keeping attackers out of it.</p></div>
+    </article>
 
-    <!-- YOOYOO DESKTOP APP -->
-    <div class="project-card" data-cat="software" data-id="yooyoo" tabindex="0" role="button" onclick="selectProject('yooyoo')">
-      <div class="project-thumb t-film">
-        <img src="images/yooyoodrinksstart.png" alt="YooYoo Drinks" style="width:100%;height:100%;object-fit:cover;object-position:top;opacity:.85" onerror="this.style.display='none'">
+    <article class="case" id="case-yooyoo">
+      <figure class="case-shot"><img src="images/yooyoodrinksstart.png" alt="YooYoo Drinks start screen" loading="lazy"><figcaption>The Java Swing start screen.</figcaption></figure>
+      <div class="case-paper">
+        <h3>YooYoo — Drinks Ordering System</h3>
+        <p class="case-sub">Desktop app · Object-Oriented Programming · 2024</p>
+        <p>A bubble tea shop in a desktop app: customers browse Milk Tea, Fruit Tea and Smoothies, customise and pay, and staff manage the menu.</p>
+        <h4>Macam mana saya buat · How I made it</h4>
+        <ul class="checks"><li><b>OOP all the way down.</b> Inheritance across the drink class hierarchy, polymorphism, interfaces and Java Collections.</li><li><b>Two sides of the counter.</b> A customer module (order, customise, pay, member discounts) and a staff module for menu CRUD.</li><li><b>Safe database access.</b> JDBC with PreparedStatement to prevent SQL injection.</li></ul>
+        <dl class="meta"><dt>Course</dt><dd>Object-Oriented Programming</dd><dt>Made with</dt><dd>Java, Swing, JDBC, MySQL, Eclipse</dd><dt>Status</dt><dd>Completed 2024</dd></dl>
+        <button class="btn" type="button" onclick="selectProject('yooyoo')">Screenshots &amp; full details →</button>
       </div>
-      <div class="project-body">
-        <div class="project-type">Desktop Application · Object-Oriented Programming</div>
-        <div class="project-name">YooYoo — Drinks Ordering System</div>
-        <div class="project-desc">Desktop GUI system built with Java Swing, JDBC, and MySQL — a Customer module (register, login, browse Milk Tea/Fruit Tea/Smoothies, order, pay, membership discounts) and a Staff module for menu management, applying inheritance, polymorphism, and PreparedStatement for SQL-injection prevention.</div>
-        <div class="proj-tags">
-          <span class="proj-tag">Java</span><span class="proj-tag">Swing</span><span class="proj-tag">JDBC</span>
-        </div>
-      </div>
-    </div>
+      <div class="say"><canvas class="avatar" width="24" height="24" aria-hidden="true"></canvas><p><b>Fatnin</b>Every drink is its own class. There's a bubble tea game in the house too.</p></div>
+    </article>
 
-    <!-- YEPPEO WEB APP -->
-    <div class="project-card" data-cat="software" data-id="web" tabindex="0" role="button" onclick="selectProject('web')">
-      <div class="project-thumb"><img src="images/yeppeo_mainmenu.png" alt="Yeppeo menu page" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>
-      <div class="project-body">
-        <div class="project-type">Web Development · Web Application Development</div>
-        <div class="project-name">Yeppeo Korean Restaurant — QR Ordering Website</div>
-        <div class="project-desc">Mobile-first, QR-code table ordering web app for a Korean restaurant concept — customers scan a table QR code to browse the menu and place orders, with PHP order processing and MySQL CRUD with input sanitisation and session management.</div>
-        <div class="proj-tags">
-          <span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span><span class="proj-tag">HTML/CSS/JS</span>
-        </div>
+    <article class="case" id="case-web">
+      <figure class="case-shot"><img src="images/yeppeo_mainmenu.png" alt="Yeppeo Korean Restaurant menu page" loading="lazy"><figcaption>The customer and staff entry page.</figcaption></figure>
+      <div class="case-paper">
+        <h3>Yeppeo — QR Ordering Website</h3>
+        <p class="case-sub">Web app · Web Application Development · 2024</p>
+        <p>Scan the QR code on the table, browse the menu and order from your phone. A mobile-first ordering site for a Korean restaurant concept.</p>
+        <h4>Macam mana saya buat · How I made it</h4>
+        <ul class="checks"><li><b>Mobile first.</b> Designed for a phone at the table, then scaled up.</li><li><b>Orders through PHP and MySQL.</b> Order processing and menu data with full CRUD.</li><li><b>Safer input.</b> Input sanitisation and session management on the back end.</li></ul>
+        <dl class="meta"><dt>Course</dt><dd>Web Application Development</dd><dt>Made with</dt><dd>HTML, CSS, JavaScript, PHP, MySQL</dd><dt>Status</dt><dd>Completed 2024</dd></dl>
+        <button class="btn" type="button" onclick="selectProject('web')">Screenshots &amp; full details →</button>
       </div>
+      <div class="say"><canvas class="avatar" width="24" height="24" aria-hidden="true"></canvas><p><b>Fatnin</b>Scan the table, order from your phone, no waiter needed.</p></div>
+    </article>
+    </div></div>
+  </section>
+
+  <section class="place" id="makmal" aria-labelledby="makmal-title">
+    <div class="place-banner">
+      <canvas class="banner" data-scene="makmal" width="320" height="96" aria-hidden="true"></canvas>
+      <div class="wrap place-title"><h2 class="chunky" id="makmal-title">Makmal VR</h2><p>The VR lab: research, virtual worlds and 3D.</p></div>
     </div>
+    <div class="wood"><div class="wrap">
+
+    <article class="case" id="case-fyp">
+      <figure class="case-shot"><img src="images/fypbrand.png" alt="Final Year Project title card" loading="lazy"><figcaption>My Final Year Project, built for the Meta Quest 3S.</figcaption></figure>
+      <div class="case-paper">
+        <h3>Teleportation vs Smooth Locomotion in Standalone VR</h3>
+        <p class="case-sub">Final Year Project · Research · 2026</p>
+        <p>Effect of Teleportation and Smooth Locomotion on Simulator Sickness, User Comfort, and Task Completion Time in Standalone Virtual Reality.</p>
+        <h4>Macam mana saya buat · How I made it</h4>
+        <ul class="checks"><li><b>Built the test world.</b> A VR indoor-navigation prototype in Unity 6.4 with the XR Interaction Toolkit, an in-app SSQ questionnaire and automatic task-time logging.</li><li><b>Ran a proper study.</b> 20 participants, within-subjects and counterbalanced, analysed in IBM SPSS.</li><li><b>Found a clear answer.</b> Teleportation caused significantly less sickness, felt more comfortable and was over twice as fast (p &lt; .001).</li></ul>
+        <dl class="meta"><dt>Role</dt><dd>Solo researcher and developer</dd><dt>Made with</dt><dd>Unity 6.4, XR Interaction Toolkit, C#, Meta Quest 3S, SPSS</dd><dt>Status</dt><dd>Completed 2026</dd></dl>
+        <button class="btn" type="button" onclick="selectProject('fyp')">Screenshots &amp; full details →</button>
+      </div>
+      <div class="say"><canvas class="avatar" width="24" height="24" aria-hidden="true"></canvas><p><b>Fatnin</b>I tested 20 people in VR to answer one question: teleport or walk? Try it yourself in the house.</p></div>
+    </article>
+
+      <h3 class="more">More from the lab</h3>
+      <div class="projects-grid">
 
     <!-- SCI-FI VR GAME -->
     <div class="project-card" data-cat="vr games" data-id="vr" tabindex="0" role="button" onclick="selectProject('vr')">
@@ -163,6 +168,17 @@
         </div>
       </div>
     </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="place" id="padang" aria-labelledby="padang-title">
+    <div class="place-banner">
+      <canvas class="banner" data-scene="padang" width="320" height="96" aria-hidden="true"></canvas>
+      <div class="wrap place-title"><h2 class="chunky" id="padang-title">Padang</h2><p>The field: games I designed, and games you can play.</p></div>
+    </div>
+    <div class="wood"><div class="wrap">
+      <div class="projects-grid">
 
     <!-- SUSTAINOPOLY GAME -->
     <div class="project-card" data-cat="games" data-id="game" tabindex="0" role="button" onclick="selectProject('game')">
@@ -189,6 +205,18 @@
         </div>
       </div>
     </div>
+      </div>
+      <p class="play-note">Want to play? Congkak, Kutip Rambutan, Buat Bubble Tea and Teleport vs Jalan are all <a href="index.html">in the house</a>.</p>
+    </div></div>
+  </section>
+
+  <section class="place" id="panggung" aria-labelledby="panggung-title">
+    <div class="place-banner">
+      <canvas class="banner" data-scene="panggung" width="320" height="96" aria-hidden="true"></canvas>
+      <div class="wrap place-title"><h2 class="chunky" id="panggung-title">Panggung</h2><p>The stage: film, motion graphics, 3D animation and art.</p></div>
+    </div>
+    <div class="wood"><div class="wrap">
+      <div class="projects-grid">
 
     <!-- PARALLEL FILM + MERCH -->
     <div class="project-card" data-cat="creative" data-id="film" tabindex="0" role="button" onclick="selectProject('film')">
@@ -256,8 +284,9 @@
         </div>
       </div>
     </div>
-
-  </div>
+      </div>
+    </div></div>
+  </section>
 </main>
 
 <!-- ── MODALS ── -->
@@ -789,6 +818,8 @@
   <p>© 2026 Nurul Fatnin Haidah · Kuala Lumpur</p>
 </footer>
 
+<script src="js/pixel.js"></script>
+<script src="js/banners.js"></script>
 <script>
 function openModal(id) {
   document.getElementById('modal-' + id).classList.add('open');
@@ -800,7 +831,7 @@ function closeModal(id) {
   if (typeof lastCard !== 'undefined' && lastCard) lastCard.focus({ preventScroll: true });
 }
 
-// FEATURED SLOT
+// Project list (used to check project.html#id links)
 const projectMeta = {
   fyp: { tag: "Final Year Project · Completed 2026 · Unity XR", title: "Teleportation vs <span>Smooth Locomotion</span>", desc: "A 20-participant study on the Meta Quest 3S: teleportation caused significantly less simulator sickness, felt more comfortable and was over twice as fast as smooth locomotion.", tags: ["Unity XR","C#","Meta Quest 3S","SPSS"], img: "images/fypbrand.png", thumbClass: "t-vr", emoji: "🥽" },
   almssecure: { tag: "IT Security (BITS3423) · Group 12 · Project Leader & Backend Dev", title: "ALMS Secure Web — <span>Attendance & Leave System</span>", desc: "Security-hardened web rebuild of ALMS for the IT Security group project — Fatnin led backend development (Register, Login, Dashboard, Attendance, Leave modules) and OWASP A01/A03 controls, deployed across two isolated Ubuntu VMs with HTTPS and UFW-restricted MySQL.", tags: ["PHP 8.2","MySQL 8.0","OWASP Top 10","Project Leader"], thumbClass: "t-dev", emoji: "🔐", img: "images/alms_mainmenu.png", phases: [ {label:"My Role — Application Layer", items:["Register, Login, Dashboard","Attendance & Leave modules"]}, {label:"Security Controls (OWASP)", items:["bcrypt hashing (A02)","HttpOnly/Secure/SameSite cookies (A07)"]}, {label:"Infrastructure (Team)", items:["Two-VM: web server + isolated DB","UFW — DB port restricted to web server"]} ] },
@@ -819,65 +850,17 @@ const projectMeta = {
   attendance: { tag: "Solo-Built System · Workshop I · 2024", title: "Attendance & Leave <span>Management System</span>", desc: "A full desktop attendance and leave management system, solo-designed and built from the ground up in C++ with MySQL on XAMPP — RBAC, clock-in/out, leave approval workflows, and reporting analytics.", tags: ["C++","MySQL","XAMPP","Solo Project"], thumbClass: "t-dev", emoji: "💻", img: "images/welcome_page.png", phases: [ {label:"Admin", items:["Manage employees","Manage departments"]}, {label:"Manager", items:["Approve leave","Assign staff"]}, {label:"Employee", items:["Clock in / out","Apply for leave"]} ] }
 };
 
-function renderFeatured(id) {
-  const m = projectMeta[id];
-  if (!m) return;
-  document.getElementById('featured-tag').textContent = m.tag;
-  document.getElementById('featured-title').innerHTML = m.title;
-  document.getElementById('featured-desc').textContent = m.desc;
-
-  const phasesEl = document.getElementById('featured-phases');
-  if (m.phases && m.phases.length) {
-    phasesEl.style.display = 'grid';
-    phasesEl.innerHTML = m.phases.map(p =>
-      `<div class="phase"><div class="phase-label">${p.label}</div><ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul></div>`
-    ).join('');
-  } else {
-    phasesEl.style.display = 'none';
-    phasesEl.innerHTML = '';
-  }
-
-  document.getElementById('featured-tags-list').innerHTML = m.tags.map(t => `<span class="proj-tag">${t}</span>`).join('');
-
-  const imgEl = document.getElementById('featured-img');
-  const fallbackEl = document.getElementById('featured-fallback');
-  fallbackEl.className = 'featured-img-fallback ' + m.thumbClass;
-  fallbackEl.textContent = m.emoji || '✨';
-  if (m.img) {
-    imgEl.src = m.img;
-    imgEl.style.display = 'block';
-    fallbackEl.style.display = 'none';
-  } else {
-    imgEl.style.display = 'none';
-    fallbackEl.style.display = 'flex';
-  }
-
-  document.getElementById('featured-cta').setAttribute('onclick', `openModal('${id}');return false;`);
-}
 
 let lastCard = null;
 function selectProject(id) {
   lastCard = document.activeElement;
-  renderFeatured(id);
   openModal(id);
   document.querySelector('#modal-' + id + ' .modal-close')?.focus({ preventScroll: true });
 }
-
-// Filter chips
 const cards = [...document.querySelectorAll('.project-card')];
-function applyFilter(f) {
-  let n = 0;
-  cards.forEach(c => { const show = f === 'all' || c.dataset.cat.split(' ').includes(f); c.hidden = !show; if (show) n++; });
-  document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
-  document.getElementById('count').textContent = `Showing ${n} of ${cards.length} projects`;
-}
-document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
-applyFilter('all');
 // Cards open with Enter or Space too
 cards.forEach(c => c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } }));
 
-// Seed the featured slot on load without opening a modal
-renderFeatured('fyp');
 
 // Open a project straight away when linked as project.html#id (used by the house on the home page)
 function openFromHash() {

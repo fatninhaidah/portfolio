@@ -367,3 +367,12 @@ body.is-inside .ctl-inside { display: inline-block; }
   .ck-row { gap: .2rem; }
   .ck-dots { display: none; }
 }
+
+/* chunky gold title on the cover, same as the inner pages */
+.cover-card h1 {
+  color: #f0b53a; letter-spacing: .02em; margin: .4rem 0 .6rem;
+  text-shadow:
+    -3px 0 0 #2a1408, 3px 0 0 #2a1408, 0 -3px 0 #2a1408, 0 3px 0 #2a1408,
+    -3px -3px 0 #2a1408, 3px -3px 0 #2a1408, -3px 3px 0 #2a1408, 3px 3px 0 #2a1408, 0 6px 0 #2a1408;
+}
+.quick h2 { color: #f0b53a; text-shadow: -2px 0 0 #2a1408, 2px 0 0 #2a1408, 0 -2px 0 #2a1408, 0 2px 0 #2a1408, 0 5px 0 #2a1408; }
