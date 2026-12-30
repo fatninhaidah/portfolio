@@ -376,3 +376,5 @@ body.is-inside .ctl-inside { display: inline-block; }
     -3px -3px 0 #2a1408, 3px -3px 0 #2a1408, -3px 3px 0 #2a1408, 3px 3px 0 #2a1408, 0 6px 0 #2a1408;
 }
 .quick h2 { color: #f0b53a; text-shadow: -2px 0 0 #2a1408, 2px 0 0 #2a1408, 0 -2px 0 #2a1408, 0 2px 0 #2a1408, 0 5px 0 #2a1408; }
+.quick-intro .inspo { margin-top: .8rem; font-size: .92rem; }
+.foot p + p { margin-top: .2rem; }
