@@ -95,7 +95,7 @@ function openHuntCard(complete) {
   const left = FINDS.filter((f) => !hunt.found.has(f.id));
   CONTENT.hunt = complete || !left.length ? {
     kicker: 'Cari barang · 5/5', title: 'Semua jumpa! You found everything',
-    body: 'Thanks for looking around properly — that\u2019s exactly how I test my own work. As a reward, here\u2019s the pixel art behind this house: I draw sprites like these in a mobile pixel editor in my spare time.',
+    body: 'Thanks for looking around properly — that\u2019s exactly how I test my own work. As a reward, here\u2019s my own pixel art: I draw sprites in a mobile pixel editor in my spare time.',
     tags: ['Pixel art', 'Attention to detail'],
     link: { href: 'project.html#art', text: 'See my pixel art →' },
     action: { text: 'Hide them again', run: () => { hunt.found.clear(); hunt.save(); renderFinds(); closeCard(); toast('Everything is hidden again'); } },
