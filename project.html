@@ -52,9 +52,29 @@
   <section class="place" id="bengkel" aria-labelledby="bengkel-title">
     <div class="place-banner">
       <canvas class="banner" data-scene="bengkel" width="320" height="96" aria-hidden="true"></canvas>
-      <div class="wrap place-title"><h2 class="chunky" id="bengkel-title">Bengkel</h2><p>The workshop: software, web apps and security, built for real use.</p></div>
+      <div class="wrap place-title"><h2 class="chunky" id="bengkel-title">Bengkel</h2><p>The workshop: my internship, software, web apps and security, built for real use.</p></div>
     </div>
     <div class="wood"><div class="wrap">
+
+    <article class="case" id="case-persiskom">
+      <figure class="case-shot"><img src="images/persiskom/rack.jpg" alt="Fatnin patching cables in a network rack" loading="lazy"><figcaption>Patching cables in the network rack.</figcaption></figure>
+      <div class="case-paper">
+        <h3>IT Support Internship at Persiskom</h3>
+        <p class="case-sub">Industrial training · Persiskom Sdn Bhd, Kuala Lumpur · Sep 2026 – Mar 2027</p>
+        <p>My internship at a networking and IT company: helping staff with tech problems, learning hands-on network work from the engineers, and now monitoring networks from the office.</p>
+        <h4>Apa saya buat · What I did</h4>
+        <ul class="checks"><li><b>Wi-Fi survey of the office.</b> Planned access point coverage in Ekahau, then walked the office to survey the real signal and check for weak spots.</li><li><b>Guest Wi-Fi with a login page.</b> Set up the office guest network on Hikvision with a captive portal, so visitors sign in on a Persiskom welcome page.</li><li><b>Learned cable crimping.</b> Learned how to crimp RJ45 network cables and test every pair with a cable tester, and crimped some myself.</li><li><b>Paper stock card to Excel.</b> Recounted all the networking stock and moved it into an Excel inventory tracker.</li><li><b>Network monitoring.</b> My main role now: monitoring networks from the office with tools like Ruijie and WinBox.</li><li><b>Access point troubleshooting.</b> Rebooted access points and bypassed faulty ones to find where a network problem was and get people back online.</li><li><b>First-line IT support.</b> Troubleshooting hardware, software and network issues for staff, and learning something new almost every day.</li></ul>
+        <div class="case-strip">
+          <button type="button" data-full="images/persiskom/heatmap.jpg"><img src="images/persiskom/heatmap.jpg" alt="Ekahau Wi-Fi heatmap of the office" loading="lazy"><span>Ekahau heatmap</span></button>
+          <button type="button" data-full="images/persiskom/survey.jpg"><img src="images/persiskom/survey.jpg" alt="Ekahau survey walking path" loading="lazy"><span>Survey walk</span></button>
+          <button type="button" data-full="images/persiskom/guest-wifi.jpg"><img src="images/persiskom/guest-wifi.jpg" alt="Persiskom guest Wi-Fi login page" loading="lazy"><span>Guest Wi-Fi page</span></button>
+          <button type="button" data-full="images/persiskom/tester.jpg"><img src="images/persiskom/tester.jpg" alt="Cable tester checking all 8 pairs" loading="lazy"><span>Cable test</span></button>
+          <button type="button" data-full="images/persiskom/wires.jpg"><img src="images/persiskom/wires.jpg" alt="RJ45 wires arranged in order before crimping" loading="lazy"><span>Wire order</span></button>
+        </div>
+        <dl class="meta"><dt>Role</dt><dd>IT Support Intern</dd><dt>Tools</dt><dd>Ekahau, Hikvision, Ruijie, WinBox, cable tester, Excel</dd><dt>Status</dt><dd>Ongoing until Mar 2027</dd></dl>
+      </div>
+      <div class="say"><img class="avatar" src="images/avatar.jpg" alt="" width="64" height="64"><p><b>Fatnin</b>From coding in class to actually holding the cables! My first Wi-Fi heatmap was so satisfying to see.</p></div>
+    </article>
 
     <article class="case" id="case-attendance">
       <figure class="case-shot"><img src="images/welcome_page.png" alt="ALMS welcome screen" loading="lazy"><figcaption>The console welcome screen of the C++ desktop system.</figcaption></figure>
@@ -916,6 +936,7 @@ document.querySelectorAll('.modal-gallery img, .modal-hero').forEach(img => {
     openLightbox(this.src);
   });
 });
+document.querySelectorAll('.case-strip button').forEach(b => b.addEventListener('click', () => openLightbox(b.dataset.full)));
 // Close lightbox when clicking its dark backdrop (not the image itself)
 document.getElementById('lightbox').addEventListener('click', function(e) {
   if (e.target === this) closeLightbox();
