@@ -300,18 +300,6 @@
       </div>
     </div>
 
-    <!-- DIGITAL ART -->
-    <div class="project-card" data-cat="creative" data-id="art" tabindex="0" role="button" onclick="selectProject('art')">
-      <div class="project-thumb t-art"><span class="thumb-emoji">🎨</span></div>
-      <div class="project-body">
-        <div class="project-type">Digital Art · Personal Project</div>
-        <div class="project-name">Pixel Art & Creative Coding</div>
-        <div class="project-desc">Personal pixel art and digital illustration work, alongside creative coding practice in Python on Codedex.</div>
-        <div class="proj-tags">
-          <span class="proj-tag">Pixel Art</span><span class="proj-tag">Illustrator</span><span class="proj-tag">Python</span>
-        </div>
-      </div>
-    </div>
       </div>
     </div></div>
   </section>
@@ -814,24 +802,6 @@
 </div>
 
 <!-- ART MODAL -->
-<div class="modal-overlay" id="modal-art">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('art')">✕</button>
-    <div class="modal-hero-fallback t-art">🎨</div>
-    <div class="modal-body">
-      <div class="modal-tag">Digital Art · Personal Project</div>
-      <div class="modal-title">Pixel Art & <span>Creative Coding</span></div>
-      <p class="modal-desc">Personal exploration of pixel art and digital illustration. Currently learning creative coding using Python through Codedex, combining programming with visual storytelling and art.</p>
-      <div class="modal-tags">
-        <span class="modal-tag-item">Pixel Art</span><span class="modal-tag-item">Illustrator</span>
-        <span class="modal-tag-item">Photoshop</span><span class="modal-tag-item">Python</span><span class="modal-tag-item">Codedex</span>
-      </div>
-      <div class="modal-links">
-        <a href="https://www.behance.net/fatninasrin" target="_blank" class="modal-link modal-link-primary">View Gallery</a>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- LIGHTBOX -->
 <div class="lightbox-overlay" id="lightbox">
@@ -875,7 +845,6 @@ const projectMeta = {
   imaging: { tag: "Digital Imaging for Multimedia", title: "Mental Health <span>Photography Series</span>", desc: "A conceptual photography series exploring mental health themes, shot and edited in Photoshop.", tags: ["Photoshop","Photography","Concept Art"], thumbClass: "t-art", emoji: "📷" },
   motion: { tag: "Motion Graphics · Faculty Free Module", title: "Motion <span>Graphics </span>", desc: "Four assignments produced for the Motion Graphics subject and Motion Graphic Exhibition club, covering typography animation, keyframing, scene transitions, and sound-synced motion work. Produced by Horizon Gate with FTMK's Media Unit and Motion In Focus, in collaboration with Radifin.", tags: ["After Effects","Illustrator","Animate"], thumbClass: "t-motion", emoji: "✨", img: "images/forbiddenbookbrand.jpg", phases: [ {label:"Weather Forecast", items:["Animated weather report"]}, {label:"Raya-Themed", items:["Festive motion piece"]}, {label:"Sound Effects", items:["Sound design synced to motion"]}, {label:"Documentary", items:["Forbidden Book documentary teaser"]} ] },
   boardgame: { tag: "Game Play · Faculty Free Module · Team of 4", title: "Haunted Board — <span>Horror Board Game</span>", desc: "A Malaysian-horror-themed strategy board game built with a team of four — Fatnin designed the Action, Challenge, and Quiz card sets, a teammate designed the board.", tags: ["Card Design","Canva","Game Design"], thumbClass: "t-art", emoji: "🕸️", img: "images/huntedboard.png", phases: [ {label:"Action Cards", items:["Counter-items per monster"]}, {label:"Challenge Cards", items:["Dark Ritual, Spirit Push…"]}, {label:"Quiz Cards", items:["Lore-based true/false"]} ] },
-  art: { tag: "Digital Art · Personal Project", title: "Pixel Art & <span>Creative Coding</span>", desc: "Personal pixel art and digital illustration work, alongside creative coding practice in Python on Codedex.", tags: ["Pixel Art","Illustrator","Python"], thumbClass: "t-art", emoji: "🎨" },
   attendance: { tag: "Solo-Built System · Workshop I · 2024", title: "Attendance & Leave <span>Management System</span>", desc: "A full desktop attendance and leave management system, solo-designed and built from the ground up in C++ with MySQL on XAMPP — RBAC, clock-in/out, leave approval workflows, and reporting analytics.", tags: ["C++","MySQL","XAMPP","Solo Project"], thumbClass: "t-dev", emoji: "💻", img: "images/welcome_page.png", phases: [ {label:"Admin", items:["Manage employees","Manage departments"]}, {label:"Manager", items:["Approve leave","Assign staff"]}, {label:"Employee", items:["Clock in / out","Apply for leave"]} ] }
 };
 
