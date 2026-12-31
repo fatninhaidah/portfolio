@@ -353,3 +353,4 @@ h1.chunky { font-size: clamp(2.4rem, 7vw, 4.4rem); }
 .case-strip span { display: block; font-size: .68rem; color: #e8dcc0; padding: .25rem .2rem; line-height: 1.2; }
 .case-strip button:hover, .case-strip button:focus-visible { box-shadow: 0 0 0 2px var(--gold, #f2c14e); }
 @media (max-width: 600px) { .case-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.case-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
